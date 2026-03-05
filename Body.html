@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Application</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder="Enter city name" spellcheck="false">
+            <button><img src="images/search.png" alt="Search"></button>
+        </div>
+        <div class="weather">
+        <img src="images/rain.png" class="weather-icon">
+        <h1 class="temp">22°C</h1>
+        <h2 class = "city">New York</h2>
+        <div class="details">
+            <div class = " col">
+                <img src="images/humidity.png" alt="Humidity">
+                <div>
+                    <p class="humidity">50%</p>
+                    <p>humidity</p>
+                </div>
+            </div>
+                <div class = " col">
+                <img src="images/wind.png" alt="Wind Speed">
+                <div>
+                    <p class="wind">15 km/h</p>
+                    <p>wind speed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script>
+        const apikey = "2a0be43049fbb20bd4f4b76401376224";
+    // Fixed the URL syntax (added & before q=)
+    const apiurl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q="; 
+
+    const searchbox = document.querySelector(".search input");
+    const searchbtn = document.querySelector(".search button");
+
+    async function checkweather(city){
+        const response = await fetch(apiurl + city + `&appid=${apikey}`);
+        
+        // Check if the city was found
+        if(response.status == 404){
+            alert("City not found");
+            return;
+        }
+
+        var data = await response.json();
+        console.log(data);
+
+        // IMPORTANT: Move UI updates INSIDE the function
+        document.querySelector(".city").textContent = data.name;
+        document.querySelector(".temp").textContent = Math.round(data.main.temp) + "°C";
+        document.querySelector(".humidity").textContent = data.main.humidity + "%";
+        document.querySelector(".wind").textContent = data.wind.speed + " km/h"; 
+    } 
+
+    searchbtn.addEventListener("click", () => {
+        checkweather(searchbox.value);
+    }); 
+
+    // Provide a default city for the initial load
+    checkweather("New York");
+    </script>
+    
+</body>
+</html>
